@@ -7,8 +7,8 @@ Management account (`277576839910`). Control Tower home region and everything he
 |---|---|
 | `identity-readonly.tf` | `my-533d-readonly` user, `ReadOnlyInvestigators` group and `ReadOnlyInvestigation` permission set, assigned to every active account |
 | `identity-admin.tf` | `MY-533d-Admin` Identity Center user, the single named admin, in Control Tower's `AWSControlTowerAdmins` group (`AWSAdministratorAccess` on the management, Audit and Log Archive accounts) |
-| `control-tower-ous.tf` | Registers OUs with Control Tower (`AWSControlTowerBaseline` 5.0): mandatory controls including region deny, auto-enrolment of accounts moved in. Currently: Sandbox |
-| `residency-guardrails.tf` | Control Tower root-user and S3-replication controls plus the `my-residency-guardrails` SCP on guarded OUs (currently Sandbox); `my-ai-services-opt-out` on the organization root |
+| `control-tower-ous.tf` | Registers OUs with Control Tower (`AWSControlTowerBaseline` 5.0): mandatory controls including region deny, auto-enrolment of accounts moved in. Currently: Sandbox, Infrastructure, Onboarding (both created here) |
+| `residency-guardrails.tf` | Control Tower root-user and S3-replication controls plus the `my-residency-guardrails` SCP on guarded OUs (currently Sandbox, Infrastructure, Onboarding); `my-ai-services-opt-out` on the organization root |
 
 State: `s3://my-org-governance-tfstate-277576839910/my-org-governance/terraform.tfstate`
 (bucket in `ap-southeast-5`, created by `bootstrap/create-state-bucket.sh`).

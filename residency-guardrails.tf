@@ -1,12 +1,11 @@
 # Residency guardrails on top of Control Tower's mandatory controls.
 # Region deny only checks where an API call is made; these close the paths where a
 # call made in ap-southeast-5 still sends data elsewhere, plus credential and
-# organization escape hatches. Attached to Sandbox first; extend guarded_ous to
-# Workloads once tested.
+# organization escape hatches. Applied to every OU that holds workload accounts.
 # SCPs never apply to the management account, so workloads never run there.
 
 locals {
-  guarded_ous = toset(["Sandbox"])
+  guarded_ous = toset(["Sandbox", "Infrastructure", "Onboarding"])
 
   root_ou_ids = { for ou in data.aws_organizations_organizational_units.root.children : ou.name => ou.id }
 

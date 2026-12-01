@@ -14,7 +14,31 @@ locals {
   # required as a parameter while Identity Center access management is on.
   identity_center_enabled_baseline_arn = "arn:aws:controltower:ap-southeast-5:277576839910:enabledbaseline/XAGWVZGDSNI606E28"
 
-  registered_ous = toset(["Sandbox"])
+  registered_ous = toset(["Sandbox", "Infrastructure", "Onboarding"])
+}
+
+# Shared accounts serving live traffic (shared services, inference), kept apart from Sandbox.
+# A new OU is created empty in one apply and added to registered_ous and guarded_ous in
+# the next, because those look OUs up by name and the lookup only sees existing OUs.
+resource "aws_organizations_organizational_unit" "infrastructure" {
+  name      = "Infrastructure"
+  parent_id = data.aws_organizations_organization.this.roots[0].id
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+# Holds a new account on its own while Control Tower enrols it. Enrolling means resetting
+# the OU's baseline, which re-runs every account in the OU and re-creates their email
+# users; here that is only the new account. It then moves to its destination OU.
+resource "aws_organizations_organizational_unit" "onboarding" {
+  name      = "Onboarding"
+  parent_id = data.aws_organizations_organization.this.roots[0].id
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 data "aws_organizations_organizational_units" "root" {
